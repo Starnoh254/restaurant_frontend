@@ -52,7 +52,9 @@ Sign in with a staff account from the backend (the bootstrap ADMIN on a fresh sy
 
 ## Documentation
 
-Read these in order:
+**Using the app?** Read **[docs/user-guide.md](docs/user-guide.md)**: signing in, roles, and every screen step by step.
+
+For developers, read these in order:
 
 1. **[docs/architecture.md](docs/architecture.md)**: how the app works: the request path, sessions
    and CSRF, data fetching, folder structure and the rules that keep modules independent.
