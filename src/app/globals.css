@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/*
+ * DESIGN TOKENS
+ * -------------
+ * Components never use raw colours like `bg-orange-600`. They use semantic tokens
+ * (`bg-primary`, `text-fg-muted`, `border-border`) defined once here. To re-brand the app or
+ * tune dark mode, change these variables only. See docs/design-system.md.
+ */
+:root {
+  --bg: #f6f5f3;
+  --surface: #ffffff;
+  --surface-muted: #f1efec;
+  --border: #e3e0db;
+  --border-strong: #cfcac2;
+  --fg: #1c1917;
+  --fg-muted: #6b6560;
+
+  --primary: #c2410c;
+  --primary-hover: #9a3412;
+  --primary-fg: #ffffff;
+  --primary-soft: #fff1e8;
+
+  --danger: #b91c1c;
+  --danger-hover: #991b1b;
+  --danger-soft: #fdeeee;
+  --success: #15803d;
+  --success-soft: #ecfbf1;
+  --warning: #a16207;
+  --warning-soft: #fdf8e3;
+  --info: #1d4ed8;
+  --info-soft: #eef3ff;
+
+  --ring: #ea580c;
+  --sidebar: #1c1917;
+  --sidebar-fg: #d6d3d1;
+  --sidebar-active: #2c2825;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e0d0c;
+    --surface: #171615;
+    --surface-muted: #201e1c;
+    --border: #2d2a27;
+    --border-strong: #3d3935;
+    --fg: #f5f4f2;
+    --fg-muted: #a8a29e;
+
+    --primary: #f97316;
+    --primary-hover: #fb923c;
+    --primary-fg: #1c1917;
+    --primary-soft: #2b1a0f;
+
+    --danger: #f87171;
+    --danger-hover: #fca5a5;
+    --danger-soft: #2a1414;
+    --success: #4ade80;
+    --success-soft: #10241a;
+    --warning: #facc15;
+    --warning-soft: #262009;
+    --info: #60a5fa;
+    --info-soft: #111c2e;
+
+    --ring: #fb923c;
+    --sidebar: #111010;
+    --sidebar-fg: #c7c2bd;
+    --sidebar-active: #221f1d;
+    color-scheme: dark;
+  }
+}
+
+/* Exposes the variables as Tailwind utilities: bg-surface, text-fg-muted, border-border, ... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-soft: var(--primary-soft);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-fg: var(--sidebar-fg);
+  --color-sidebar-active: var(--sidebar-active);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  /* One consistent, clearly visible keyboard focus style everywhere. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Native <dialog> backdrop, used by components/ui/dialog.tsx. */
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,3 @@
+# Normalise line endings to LF (Prettier writes LF) so Windows and other OSes produce identical diffs.
+* text=auto eol=lf
+*.ico binary
