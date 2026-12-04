@@ -3,6 +3,7 @@
 import { Menu, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui";
+import { OfflineBanner } from "@/components/pwa/offline-banner";
 import { cn } from "@/lib/utils/cn";
 import { Brand, SidebarNav } from "./sidebar";
 import { UserMenu } from "./user-menu";
@@ -26,6 +27,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
+
+      <OfflineBanner />
 
       {/* Mobile top bar */}
       <header className="bg-sidebar sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-white/10 px-4 lg:hidden">

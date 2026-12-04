@@ -32,7 +32,25 @@ const nextConfig: NextConfig = {
   },
 
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      {
+        // The service worker must never be served from an HTTP cache, or a bug fix in it could
+        // take days to reach devices. (Browsers cap this at 24h anyway; we want "always check".)
+        source: "/sw.js",
+        headers: [
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self'" },
+        ],
+      },
+    ];
+  },
+
+  experimental: {
+    // Detects lost connectivity, retries blocked navigations when it returns, and powers the
+    // `useOffline` hook behind <OfflineBanner>. Experimental in Next.js 16; see docs/pwa.md.
+    useOffline: true,
   },
 
   turbopack: {
