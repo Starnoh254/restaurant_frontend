@@ -9,6 +9,7 @@ import { formatQuantity } from "@/lib/utils/format";
 import { useLocationName } from "../components/location-select";
 import { useLedgerCheck } from "../hooks";
 import type { Discrepancy } from "../types";
+import { ledgerCheckHelp } from "../help";
 
 /** Admin tool: verifies every balance equals the sum of its movements. */
 export function LedgerCheckScreen() {
@@ -40,6 +41,7 @@ export function LedgerCheckScreen() {
   return (
     <>
       <PageHeader
+        help={ledgerCheckHelp}
         title="Ledger consistency check"
         description="Confirms every stored balance equals the sum of its movements. A healthy system has no discrepancies."
         actions={

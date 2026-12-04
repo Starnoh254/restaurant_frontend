@@ -24,7 +24,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const { data: user } = useCurrentUser();
 
   return (
-    <nav aria-label="Main" className="grid gap-6">
+    <nav aria-label="Main" data-tour="nav" className="grid gap-6">
       {NAV_SECTIONS.map((section, index) => {
         const items = section.items.filter(
           (item) => !item.permission || hasPermission(user, item.permission),

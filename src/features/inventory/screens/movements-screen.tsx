@@ -20,6 +20,7 @@ import { OperationTypeBadge, QuantityDelta } from "../components/operation-type-
 import { useMovements } from "../hooks";
 import { OPERATION_TYPE_INFO, reasonLabel } from "../labels";
 import { OPERATION_TYPES, type Movement, type OperationType } from "../types";
+import { movementsHelp } from "../help";
 
 const TYPE_OPTIONS = OPERATION_TYPES.map((type) => ({
   value: type,
@@ -113,6 +114,7 @@ export function MovementsScreen() {
   return (
     <>
       <PageHeader
+        help={movementsHelp}
         title="Movements"
         description="The stock ledger: every change to every balance, newest first. Entries are never edited."
       />

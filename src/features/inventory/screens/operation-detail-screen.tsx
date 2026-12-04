@@ -22,6 +22,7 @@ import { ReverseOperationDialog } from "../components/reverse-operation-dialog";
 import { useOperation } from "../hooks";
 import { operationTypeInfo, reasonLabel } from "../labels";
 import type { OperationMovement } from "../types";
+import { operationHelp } from "../help";
 
 export function OperationDetailScreen({ id }: { id: string }) {
   const operation = useOperation(id);
@@ -73,6 +74,7 @@ export function OperationDetailScreen({ id }: { id: string }) {
   return (
     <>
       <PageHeader
+        help={operationHelp}
         back={{ href: "/inventory/movements", label: "Movements" }}
         title={`${operationTypeInfo(op.type).label} · ${formatDateTime(op.occurredAt)}`}
         actions={

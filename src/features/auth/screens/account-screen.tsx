@@ -4,6 +4,7 @@ import { Badge, Card, CardBody, CardHeader, PageHeader } from "@/components/ui";
 import { humanizeEnum } from "@/lib/utils/format";
 import { ChangePasswordForm } from "../components/change-password-form";
 import { useCurrentUser } from "../hooks";
+import { accountHelp } from "../help";
 
 export function AccountScreen() {
   const { data: user } = useCurrentUser();
@@ -11,7 +12,7 @@ export function AccountScreen() {
 
   return (
     <>
-      <PageHeader title="My account" />
+      <PageHeader help={accountHelp} title="My account" />
       <div className="grid gap-6">
         <Card>
           <CardHeader title="Profile" description="Ask a manager to change your name or roles." />

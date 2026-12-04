@@ -96,7 +96,7 @@ spacing; conflicting Tailwind classes are resolved by `cn()` so the caller wins.
 
 | Component                                                  | Example                                                                                                                              |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `PageHeader`                                               | `<PageHeader title="Items" description="…" actions={<Button/>} back={{ href, label }} />`. Top of every screen.                      |
+| `PageHeader`                                               | `<PageHeader title="Items" description="…" actions={<Button/>} back={{ href, label }} help={itemsHelp} />`. Top of every screen.     |
 | `Card`, `CardHeader`, `CardBody`, `CardFooter`             | `<Card><CardHeader title="Details" actions={…}/><CardBody>…</CardBody><CardFooter>buttons</CardFooter></Card>`                       |
 | `Badge`, `StatusBadge`                                     | `<Badge tone="danger">Low</Badge>`, `<StatusBadge active={user.active} />`. Tones: neutral, primary, success, warning, danger, info. |
 | `Alert`                                                    | `<Alert tone="warning" title="Careful">Body</Alert>`. Inline messages; `danger` is announced immediately.                            |
@@ -126,6 +126,11 @@ toast.error("Couldn't save", error.message);
   and the page behind becomes inert. A form inside the body can be submitted by a footer button
   via `form="<form id>"`.
 - `ConfirmDialog` is for anything hard to undo.
+- `HelpButton` ("How this page works") is added by `PageHeader`'s `help` prop. Every screen should
+  have one; write the `PageHelp` text in the feature's `help.tsx`, in plain words for floor staff.
+- `Tour` is a generic guided tour (`steps`, `open`, `onClose`). Steps point at elements by
+  `data-tour="..."` attributes, with fallbacks for responsive layouts. Used by the onboarding
+  feature; see [user-guide.md §3](user-guide.md#3-finding-your-way-around).
 - Toasts disappear after 5 s, stack up to 4, and are read aloud by screen readers.
 
 ## 4. Data components (`src/components/data`)

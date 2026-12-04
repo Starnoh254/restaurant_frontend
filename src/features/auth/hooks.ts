@@ -8,6 +8,8 @@ import type { LoginRequest, PasswordChangeRequest } from "./types";
 /** Query keys for this feature. One factory per feature keeps cache keys consistent. */
 export const authKeys = {
   me: ["auth", "me"] as const,
+  /** Mutation key, so other features can react to a password change (onboarding ticks it off). */
+  changePassword: ["auth", "change-password"] as const,
 };
 
 /**
@@ -53,5 +55,8 @@ export function useLogout() {
 }
 
 export function useChangePassword() {
-  return useMutation({ mutationFn: (body: PasswordChangeRequest) => authApi.changePassword(body) });
+  return useMutation({
+    mutationKey: authKeys.changePassword,
+    mutationFn: (body: PasswordChangeRequest) => authApi.changePassword(body),
+  });
 }

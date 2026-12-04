@@ -10,6 +10,7 @@ import { CreateUnitDialog } from "../components/create-unit-dialog";
 import { useUnits } from "../hooks";
 import { DIMENSION_LABELS } from "../rules";
 import type { Unit } from "../types";
+import { unitsHelp } from "../help";
 
 const BASE_UNIT_OF: Record<string, string> = { MASS: "g", VOLUME: "ml", COUNT: "pcs" };
 
@@ -49,6 +50,7 @@ export function UnitsScreen() {
   return (
     <>
       <PageHeader
+        help={unitsHelp}
         title="Units of measure"
         description="Physical units convert automatically within their dimension. Package units are sized per item."
         actions={

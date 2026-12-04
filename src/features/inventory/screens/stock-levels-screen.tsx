@@ -17,6 +17,7 @@ import { formatDateTime, formatQuantity } from "@/lib/utils/format";
 import { LocationSelect, useLocationName } from "../components/location-select";
 import { useBalances } from "../hooks";
 import type { Balance } from "../types";
+import { stockLevelsHelp } from "../help";
 
 export function StockLevelsScreen() {
   const [params, setParams] = useUrlState();
@@ -87,6 +88,7 @@ export function StockLevelsScreen() {
   return (
     <>
       <PageHeader
+        help={stockLevelsHelp}
         title="Stock levels"
         description="Current quantity of every tracked item at each location, in its base unit."
       />

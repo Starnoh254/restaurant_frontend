@@ -1,7 +1,7 @@
 /** Public API of the inventory feature. Import from "@/features/inventory" only. */
 export { LowStockCard, RecentMovementsCard } from "./components/dashboard-widgets";
 export { ItemStockCard } from "./components/item-stock-card";
-export { inventoryKeys } from "./hooks";
+export { inventoryKeys, useMovements } from "./hooks";
 export { AdjustmentScreen } from "./screens/adjustment-screen";
 export { LedgerCheckScreen } from "./screens/ledger-check-screen";
 export { MovementsScreen } from "./screens/movements-screen";

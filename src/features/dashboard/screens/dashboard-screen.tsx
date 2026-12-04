@@ -12,6 +12,9 @@ import Link from "next/link";
 import { PageHeader } from "@/components/ui";
 import { hasPermission, useCurrentUser, type Permission } from "@/features/auth";
 import { LowStockCard, RecentMovementsCard } from "@/features/inventory";
+import { GettingStartedCard } from "@/features/onboarding";
+import { dashboardHelp } from "../help";
+import { useSetupChecklist } from "../setup-checklist";
 
 interface QuickAction {
   label: string;
@@ -66,15 +69,22 @@ export function DashboardScreen() {
     (action) => !action.permission || hasPermission(user, action.permission),
   );
   const firstName = user?.fullName.split(" ")[0];
+  const setupItems = useSetupChecklist(user);
 
   return (
     <>
       <PageHeader
+        help={dashboardHelp}
         title={`${greeting()}${firstName ? `, ${firstName}` : ""}`}
         description="Here's what's happening with your stock."
       />
       <div className="grid gap-6">
-        <nav aria-label="Quick actions" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <GettingStartedCard setupItems={setupItems} />
+        <nav
+          aria-label="Quick actions"
+          data-tour="quick-actions"
+          className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
+        >
           {actions.map((action) => (
             <Link
               key={action.href}
@@ -94,8 +104,13 @@ export function DashboardScreen() {
           ))}
         </nav>
         <div className="grid gap-6 lg:grid-cols-2">
-          <LowStockCard />
-          <RecentMovementsCard />
+          {/* Wrappers carry the tour anchors, so the inventory cards don't need to know about it. */}
+          <div data-tour="low-stock">
+            <LowStockCard />
+          </div>
+          <div data-tour="recent-movements">
+            <RecentMovementsCard />
+          </div>
         </div>
       </div>
     </>

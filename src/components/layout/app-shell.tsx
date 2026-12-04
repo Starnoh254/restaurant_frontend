@@ -33,6 +33,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           variant="ghost"
           size="icon"
           aria-label="Open menu"
+          data-tour="menu-button"
           aria-expanded={drawerOpen}
           onClick={() => setDrawerOpen(true)}
           className="hover:bg-sidebar-active text-white"

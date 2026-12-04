@@ -21,6 +21,7 @@ import { ItemForm } from "../components/item-form";
 import { ItemTypeBadge } from "../components/item-type-badge";
 import { useItem, useSetItemActive, useUpdateItem } from "../hooks";
 import { ITEM_TYPE_INFO } from "../rules";
+import { itemDetailHelp } from "../help";
 
 export interface ItemDetailScreenProps {
   id: string;
@@ -59,6 +60,7 @@ export function ItemDetailScreen({ id, children }: ItemDetailScreenProps) {
   return (
     <>
       <PageHeader
+        help={itemDetailHelp}
         back={{ href: "/catalogue/items", label: "Items" }}
         title={
           <span className="flex flex-wrap items-center gap-3">

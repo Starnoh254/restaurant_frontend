@@ -19,6 +19,7 @@ import { useItems } from "../hooks";
 import { ItemTypeBadge } from "../components/item-type-badge";
 import { ITEM_TYPE_INFO } from "../rules";
 import { ITEM_TYPES, type Item, type ItemType } from "../types";
+import { itemsHelp } from "../help";
 
 const TYPE_FILTER = ITEM_TYPES.map((type) => ({ value: type, label: ITEM_TYPE_INFO[type].label }));
 const STATUS_FILTER = [
@@ -73,6 +74,7 @@ export function ItemsListScreen() {
   return (
     <>
       <PageHeader
+        help={itemsHelp}
         title="Items"
         description="Everything the restaurant buys, makes or sells."
         actions={

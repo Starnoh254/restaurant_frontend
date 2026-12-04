@@ -20,6 +20,7 @@ import { CreateStaffDialog } from "../components/create-staff-dialog";
 import { EditRolesDialog } from "../components/edit-roles-dialog";
 import { RoleBadges } from "../components/role-fields";
 import { useStaffList, useUpdateStaffStatus } from "../hooks";
+import { staffHelp } from "../help";
 
 export function StaffScreen() {
   const [params, setParams] = useUrlState();
@@ -86,6 +87,7 @@ export function StaffScreen() {
   return (
     <>
       <PageHeader
+        help={staffHelp}
         title="Staff"
         description="Who can sign in and what each person may do."
         actions={
