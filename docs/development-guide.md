@@ -1,7 +1,7 @@
 # Development Guide
 
 Practical recipes and conventions. For the _why_, see [architecture.md](architecture.md); for UI
-components, see [design-system.md](design-system.md).
+components, see [design-system.md](design-system.md); for install/offline behaviour, see [pwa.md](pwa.md).
 
 - [1. Daily workflow](#1-daily-workflow)
 - [2. Recipe: add an endpoint to an existing feature](#2-recipe-add-an-endpoint-to-an-existing-feature)
