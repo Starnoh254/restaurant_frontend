@@ -10,11 +10,12 @@ export const staffKeys = {
   list: (params: PageRequest) => [...staffKeys.all, "list", params] as const,
 };
 
-export function useStaffList(params: PageRequest) {
+export function useStaffList(params: PageRequest, options: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: staffKeys.list(params),
     queryFn: ({ signal }) => staffApi.list(params, signal),
     placeholderData: keepPreviousData,
+    enabled: options.enabled,
   });
 }
 

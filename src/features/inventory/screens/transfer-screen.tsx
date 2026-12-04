@@ -8,6 +8,7 @@ import { LocationSelect } from "../components/location-select";
 import { StockOperationForm } from "../components/stock-operation-form";
 import { useTransfer } from "../hooks";
 import { emptyLine, toTransferRequest, transferSchema, type TransferValues } from "../schemas";
+import { transferHelp } from "../help";
 
 export function TransferScreen() {
   const transfer = useTransfer();
@@ -25,6 +26,7 @@ export function TransferScreen() {
   return (
     <>
       <PageHeader
+        help={transferHelp}
         title="Transfer stock"
         description="Move stock between locations, e.g. from the main store to the kitchen."
       />

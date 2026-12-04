@@ -10,6 +10,7 @@ import { useRecordWaste } from "../hooks";
 import { WASTE_REASON_LABELS } from "../labels";
 import { emptyLine, toWasteRequest, wasteSchema, type WasteValues } from "../schemas";
 import { WASTE_REASONS } from "../types";
+import { wasteHelp } from "../help";
 
 const REASONS = WASTE_REASONS.map((reason) => ({
   value: reason,
@@ -28,6 +29,7 @@ export function WasteScreen() {
   return (
     <>
       <PageHeader
+        help={wasteHelp}
         title="Record waste"
         description="Stock that was thrown away: spoiled, expired, damaged or lost in preparation."
       />

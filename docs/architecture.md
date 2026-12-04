@@ -307,6 +307,8 @@ features/dashboard         (composition feature)
 features/inventory  →  features/catalogue   (inventory may use catalogue, never the reverse)
 features/staff
   ↓
+features/onboarding        (tour + checklist; any feature or layout may use it)
+  ↓
 features/auth              (everyone may use auth)
   ↓
 components/  hooks/

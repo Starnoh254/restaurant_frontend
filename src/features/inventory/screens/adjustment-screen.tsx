@@ -15,6 +15,7 @@ import {
   type AdjustmentValues,
 } from "../schemas";
 import { ADJUSTMENT_REASONS } from "../types";
+import { adjustmentHelp } from "../help";
 
 const REASONS = ADJUSTMENT_REASONS.map((reason) => ({
   value: reason,
@@ -37,6 +38,7 @@ export function AdjustmentScreen() {
   return (
     <>
       <PageHeader
+        help={adjustmentHelp}
         title="Adjust stock"
         description="Correct stock levels directly. Every adjustment is audited."
       />

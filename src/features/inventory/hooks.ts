@@ -46,11 +46,12 @@ export function useItemBalances(itemId: Id) {
   });
 }
 
-export function useMovements(filters: MovementFilters) {
+export function useMovements(filters: MovementFilters, options: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: inventoryKeys.movements(filters),
     queryFn: ({ signal }) => inventoryApi.movements(filters, signal),
     placeholderData: keepPreviousData,
+    enabled: options.enabled,
   });
 }
 

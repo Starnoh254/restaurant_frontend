@@ -93,6 +93,20 @@ nothing.
   themselves after a few seconds.
 - **Dark mode** follows your computer's setting automatically.
 
+### Help inside the app
+
+- **Welcome tour**: the first time you open the dashboard, a short tour points out the menu,
+  your shortcuts, low stock, the stock history and your account. Replay it any time with
+  **Show me around** in the menu under your name.
+- **How this page works**: the button at the top right of every screen explains that screen in
+  plain words: what it's for, how to fill it in and what to do if something goes wrong.
+- **Getting started**: a checklist on the dashboard with a few safe things to try (nothing in it
+  changes stock). Items tick themselves off as you do them. Managers and administrators also see
+  the system set-up steps from [§5](#5-first-time-setup-administrator), ticked off once the data
+  exists. Press **Hide** when you no longer need it.
+
+Your progress is remembered on each device, separately for each person who signs in on it.
+
 ## 4. Who can do what
 
 Each person has one or more **roles**. A person with several roles can do everything any of
